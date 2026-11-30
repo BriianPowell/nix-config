@@ -129,7 +129,8 @@ let
         `npm i -g`, `pip install` (global) or `cargo install` tools ad hoc.
       - Missing tools: the dev shells (`nix develop ${cfg.nixConfigPath}`, or `#tools` for
         other repos) carry only git, transcrypt, pre-commit and, in this repo, agenix.
-        For anything else (kustomize, kubeconform, yq, helm, nixfmt, node) use an
+        `#k3s` (k3s-collective) adds kubectl, flux, jq, kustomize, kubeconform, yq and helm.
+        For anything else (nixfmt, node, ...) use an
         ad-hoc shell: `nix shell nixpkgs#<pkg> -c <cmd>`. Format nix files with
         `nix fmt` from the config repo.
       - To try something else once: `nix run nixpkgs#<pkg>` or `nix shell nixpkgs#<pkg>`.

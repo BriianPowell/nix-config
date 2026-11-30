@@ -19,6 +19,9 @@ in
   "passwords/k3s/token.age".publicKeys = hosts ++ users;
   "ssh/authorized_keys/boog.age".publicKeys = hosts ++ users;
 
+  # Key for the encrypted ZFS pool, which only sheol has.
+  "passwords/zfs/moriyya.age".publicKeys = [ keys.sheol ] ++ users;
+
   "ssh/github/sheol.age".publicKeys = [ keys.sheol ] ++ users;
   "ssh/github/abaddon.age".publicKeys = [ keys.abaddon ] ++ users;
 }

@@ -8,6 +8,11 @@
   ...
 }:
 let
+  # The k3s nodes: their prompt always shows which machine you are on.
+  serverHosts = [
+    "sheol"
+    "abaddon"
+  ];
   # Dracula PRO is licensed for three computers: the Mac and the two servers. Any other
   # host (gehenna) gets vim without it. See vim/dracula-pro.nix.
   draculaProHosts = [
@@ -25,7 +30,10 @@ in
 
   atuin.enable = true;
   git.enable = true;
-  fish.enable = true;
+  fish = {
+    enable = true;
+    showHost = lib.elem osConfig.networking.hostName serverHosts;
+  };
   ssh.enable = true;
   tmux.enable = true;
   tooling.enable = true;

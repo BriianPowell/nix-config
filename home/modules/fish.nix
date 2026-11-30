@@ -21,6 +21,11 @@ in
   options.fish = {
     enable = lib.mkEnableOption "fish shell configuration";
 
+    showHost = lib.mkEnableOption ''
+      always showing user@host in the prompt, in its own colour. Tide only shows it over SSH
+      or as root, so it disappears in tmux or at a console. Enable it on machines you
+      could mistake for another one'';
+
     functionFiles = lib.mkOption {
       type = lib.types.listOf lib.types.path;
       default = [ ];
@@ -124,6 +129,14 @@ in
     }
     // lib.optionalAttrs isDarwin {
       "fish/conf.d/00-nix-path.fish".text = nixPathInit;
+    }
+    # Sorts after 00-tide-config.fish, so it overrides tide_context_always_display there.
+    // lib.optionalAttrs cfg.showHost {
+      "fish/conf.d/00-tide-host.fish".text = ''
+        set -U tide_context_always_display true
+        set -U tide_context_color_default FFB86C
+        set -U tide_context_color_ssh FFB86C
+      '';
     }
     // lib.listToAttrs (
       map (f: {

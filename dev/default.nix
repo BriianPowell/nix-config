@@ -75,15 +75,21 @@ let
   # (k3s-collective, hass-config, grafana-dashboards, ...). Also available as `#tools`.
   # No nix hooks are installed. A repo that carries its own .pre-commit-config.yaml
   # gets exactly that config activated; anything else is left alone.
-  mkToolsShell =
+  #
+  # mkRepoShell is the shared body: `tools` is it with no extras, `k3s` adds the cluster CLIs.
+  mkRepoShell =
+    { name, extraPackages }:
     pkgs:
     pkgs.mkShellNoCC {
-      name = "tools";
-      packages = with pkgs; [
-        git
-        transcrypt
-        pre-commit
-      ];
+      inherit name;
+      packages =
+        with pkgs;
+        [
+          git
+          transcrypt
+          pre-commit
+        ]
+        ++ extraPackages;
       # Install the repo's own hooks, only when all of these hold:
       #  - the config is a real file. A symlink is git-hooks.nix output (this repo's
       #    config, or one committed by mistake) and points into the nix store;
@@ -112,7 +118,35 @@ let
         unset top cfg hook
       '';
     };
+
+  mkToolsShell =
+    pkgs:
+    mkRepoShell {
+      name = "tools";
+      extraPackages = [ ];
+    } pkgs;
+
+  # For k3s-collective: the CLIs its AGENTS.md otherwise asks for through an ad-hoc `nix shell`.
+  mkK3sShell =
+    pkgs:
+    mkRepoShell {
+      name = "k3s";
+      extraPackages = with pkgs; [
+        kubectl
+        fluxcd
+        jq
+        kustomize
+        kubeconform
+        yq-go
+        kubernetes-helm
+      ];
+    } pkgs;
 in
 {
-  inherit mkHooks mkDevShell mkToolsShell;
+  inherit
+    mkHooks
+    mkDevShell
+    mkToolsShell
+    mkK3sShell
+    ;
 }

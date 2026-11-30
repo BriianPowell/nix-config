@@ -227,6 +227,7 @@
         {
           default = toolsShell;
           tools = toolsShell;
+          k3s = dev.mkK3sShell pkgs;
           nix-config = dev.mkDevShell system pkgs;
         }
       );
