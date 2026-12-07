@@ -27,6 +27,26 @@
     FallbackDNS = config.site.servers.dns;
   };
 
+  # The nodes have one root disk shared with k3s volumes, so nothing may grow unbounded.
+  # Old generations and dead store paths otherwise pile up (abaddon's store reached ~41G).
+  # 14 days still leaves a rollback window.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+  };
+
+  # Alloy already ships container and journal logs to Loki, so a large local journal is a
+  # duplicate (it had grown to ~4G).
+  services.journald.extraConfig = ''
+    SystemMaxUse=500M
+  '';
+
   services.eternal-terminal.enable = true;
 
   # A switch run from an `et` session must not stop the server carrying that
