@@ -2,7 +2,7 @@
 # Options: https://docs.atuin.sh/configuration/config/
 _: {
   atuin.settings = {
-    sync_address = "https://atuin.powell.place";
+    sync_address = "https://shell.powell.place";
 
     # Typo-tolerant search instead of the default full-text match.
     search_mode = "fuzzy";
