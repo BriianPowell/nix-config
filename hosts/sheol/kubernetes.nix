@@ -55,6 +55,12 @@ in
   # Same token as abaddon reads, so a wipe of this node's data cannot break the join.
   k3sNode.tokenSecret = ../../secrets/passwords/k3s/token.age;
 
+  # Holds the floating ingress address (site.ingressVip) when healthy; abaddon takes over otherwise.
+  k3sNode.vip = {
+    interface = "enp6s0"; # the NIC that carries 10.0.2.10 (the other NIC has no link)
+    priority = 150;
+  };
+
   services.k3s = {
     role = "server";
     clusterInit = true;

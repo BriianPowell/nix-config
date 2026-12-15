@@ -12,6 +12,9 @@ _: {
       abaddon.ip = "10.0.2.11";
     };
 
+    # Floating ingress address shared by both nodes. Reserve it on the UDM (outside the DHCP range).
+    ingressVip = "10.0.2.12";
+
     initrdAuthorizedKeys = [ (import ../secrets/keys.nix).nixosAdmin ];
   };
 }

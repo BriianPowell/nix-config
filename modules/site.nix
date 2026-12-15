@@ -36,6 +36,17 @@
       description = "Machines at this site, by hostname. Read for node IPs and the k3s server address.";
     };
 
+    ingressVip = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "192.168.1.12";
+      description = ''
+        Optional floating IPv4 address for the servers' ingress. It must be outside the DHCP pool and
+        unused. When set, the nodes share it with keepalived (modules/server/ingress-vip.nix) and the
+        router forwards to it. Null leaves the feature off.
+      '';
+    };
+
     initrdAuthorizedKeys = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       description = ''

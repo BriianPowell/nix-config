@@ -10,6 +10,7 @@
     ./base.nix
     ./boot.nix
     ./hardware.nix
+    ./ingress-vip.nix
     ./k3s-node.nix
     ./tcp-hardening.nix
     ./tcp-optimization.nix
