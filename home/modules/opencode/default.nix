@@ -1,5 +1,6 @@
-# OpenCode config pointing at a local OpenAI-compatible server, plus shared commands,
-# skills and plugins from home/opencode/.
+# OpenCode config pointing at a local OpenAI-compatible server, plus shared commands
+# and plugins from home/opencode/. Skills reach OpenCode through ~/.agents/skills
+# (linked by home/modules/agents/), which it reads natively.
 #
 #   permission.nix  read/bash rules from agents.protect, and disabled tools
 #   mcp.nix         MCP server presets (nixos, context7, github) and extra servers
@@ -192,10 +193,6 @@ in
       # (OpenCode keeps node_modules and bun.lock there).
       "opencode/commands" = {
         source = ../../opencode/commands;
-        recursive = true;
-      };
-      "opencode/skills" = {
-        source = ../../opencode/skills;
         recursive = true;
       };
       "opencode/plugins" = {

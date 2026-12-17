@@ -27,7 +27,7 @@ These are plain files and need no nix:
 | From this repo | Copy to | Notes |
 | --- | --- | --- |
 | `home/opencode/commands/*.md` | `~/.config/opencode/commands/` | `/bootstrap`, `/review` |
-| `home/opencode/skills/*/SKILL.md` | `~/.config/opencode/skills/` | Drop `nix-package`; it is about this Mac |
+| `home/opencode/skills/*/SKILL.md` | `~/.agents/skills/` (and `~/.claude/skills/` for Claude Code) | Drop `nix-package`; it is about this Mac |
 | `home/opencode/plugins/notify.js` | `~/.config/opencode/plugins/` | macOS only (`osascript`) |
 
 Edit them for the machine before copying. `/bootstrap` and the `repo-bootstrap`

@@ -3,7 +3,7 @@
 {
   agents = {
     enable = true;
-    notify.enable = true;
+    extraSkills = [ ./agents/skills/brian-replies ];
   };
   opencode = {
     enable = true;

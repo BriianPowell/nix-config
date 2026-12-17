@@ -155,12 +155,12 @@ No defaults—must be provided by each host:
 Claude Code, Codex, Cursor, VS Code Copilot and OpenCode share one setup (`agents.enable`, `opencode.enable`):
 - `home/modules/agents/`: `context.nix` writes the machine context (`~/.claude/CLAUDE.md`,
   `~/.codex/AGENTS.md`, OpenCode's `AGENTS.md`, `~/.config/agents/machine.md`); `guardrails.nix` (`agents.protect`)
-  becomes Claude's `settings.json` deny/ask rules and OpenCode's `permission`; `notify.nix`
-  (`agents.notify.enable`, macOS only) adds desktop-notification hooks: Claude Code,
-  Cursor (native `stop`, merged into `~/.cursor/hooks.json`), Codex (`~/.codex/hooks.json`; the
-  Codex app owns `config.toml`, so it is not touched) and Copilot. OpenCode has its own plugin.
+  becomes Claude's `settings.json` deny/ask rules and OpenCode's `permission`.
+  Notifications are not generated: set them in each harness (Cursor's app settings, Codex's
+  `config.toml`); Claude Code's `preferredNotifChannel` is set in `default.nix`, and OpenCode
+  has its own plugin.
 - `home/modules/opencode/`: provider and models (`default.nix`), `permission.nix`, `mcp.nix`, `graphify.nix`.
-- `home/opencode/`: `/bootstrap` command and skills, linked into every harness; `notify.js` is OpenCode's.
+- `home/opencode/`: `/bootstrap` command (linked per harness) and skills (linked into `~/.agents/skills` and `~/.claude/skills`, which every harness reads); `notify.js` is OpenCode's.
 - `repo_init` (fish) bootstraps a new repo: `.envrc`, `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`).
 - The generated machine files embed this checkout's path and package list. After changing a module,
   render the files before and after with `nix eval` and compare them rather than reading the diff.
